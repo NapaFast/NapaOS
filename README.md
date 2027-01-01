@@ -72,10 +72,8 @@ This project is licensed under the terms of the [GNU General Public License v3.0
 - [img2sdat](https://github.com/xpirt/img2sdat) ([MIT](https://github.com/xpirt/img2sdat/blob/master/LICENSE))
 - [platform_build](https://android.googlesource.com/platform/build/) ([Apache-2.0](https://source.android.com/docs/setup/about/licenses))
 
-# Credits & Acknowledgements
-NapaOS is made possible thanks to the open-source Android community:
-- **[@salvogiangri](https://github.com/salvogiangri)** and the **[UN1CA](https://github.com/salvogiangri/UN1CA)** project for the base ROM build system, framework mods, and patches
-- **Valeryn-KSU** for the Galaxy A52 4G KernelSU kernel
-- **Samsung Electronics** for the One UI 9.0 / Galaxy S23 base firmware
-- **[LineageOS Team](https://www.lineageos.org/)** for the original OTA updater base
-- All open-source tool authors, testers, and NapaOS users
+# Credits
+- **[@salvogiangri](https://github.com/salvogiangri)** — UN1CA Base & Tools
+- **@frostg012** — Valeryn-KSU Kernel
+- **Samsung** — One UI 9.0 Firmware
+- *All testers & the Galaxy A52 community ❤️*
