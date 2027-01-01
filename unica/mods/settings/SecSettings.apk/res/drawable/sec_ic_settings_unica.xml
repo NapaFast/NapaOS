@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="28.0dp" android:width="28.0dp" android:viewportWidth="28.0" android:viewportHeight="28.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:pathData="M14,14m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" android:fillType="evenOdd">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="2.0" android:startY="2.0" android:endX="26.0" android:endY="26.0">
+                <item android:color="#ff1d4ed8" android:offset="0.0" />
+                <item android:color="#ff2563eb" android:offset="0.48" />
+                <item android:color="#ff06b6d4" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#26ffffff" android:pathData="M14,1.2 A12.8,12.8 0 0,1 26.8,14 A12.8,12.8 0 0,0 14,2.4 A12.8,12.8 0 0,0 1.2,14 A12.8,12.8 0 0,1 14,1.2 Z" />
+    <path android:fillColor="#ffffff" android:pathData="M8.3,20.3 L8.3,7.7 L11.1,7.7 L16.9,16.1 L16.9,7.7 L19.7,7.7 L19.7,20.3 L16.9,20.3 L11.1,11.9 L11.1,20.3 Z" android:fillType="nonZero" />
+    <path android:fillColor="@color/sec_dashboard_layer_color" android:pathData="M14,14m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" android:fillType="evenOdd" />
+</vector>

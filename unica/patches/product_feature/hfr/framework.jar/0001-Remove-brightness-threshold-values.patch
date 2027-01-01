@@ -1,0 +1,20 @@
+From: NapaFast <napafast@unica-edition.local>
+Subject: [PATCH] Remove brightness threshold values (Android 17)
+
+---
+diff --git a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali b/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
+index a3cc237..e3945a7 100644
+--- a/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
++++ b/smali_classes6/com/samsung/android/hardware/display/RefreshRateConfig.smali
+@@ -498,9 +498,9 @@
+ 
+     const-string/jumbo v2, "persist.dm.passive.ambient_brightness"
+ 
+-    const-string v3, "84,91"
++    const-string v3, ""
+ 
+-    const-string v4, "200,2500"
++    const-string v4, ""
+ 
+     invoke-direct {v0, v3, v4, v1, v2}, Lcom/samsung/android/hardware/display/RefreshRateConfig$BrightnessThreshold;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+ 

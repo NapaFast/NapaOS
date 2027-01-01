@@ -1,0 +1,18 @@
+# UN1CA EDITION (a52q / Android 17) Runtime Init Fixes — Developed by NapaFast
+
+# 1. Grant system_server write access to foreground-boost cgroup.procs for Android 17 libprocessgroup TA-boost
+on post-fs
+    chown system system /dev/cpuset/foreground-boost/cgroup.procs
+    chmod 0664 /dev/cpuset/foreground-boost/cgroup.procs
+    chown system system /dev/stune/foreground-boost/cgroup.procs
+    chmod 0664 /dev/stune/foreground-boost/cgroup.procs
+
+# 2. Dirty-flash SetupWizard SEP version guard (prevents FOTA SetupWizard loop on ROM updates while keeping clean-flash SetupWizard intact)
+on property:ro.persistent_properties.ready=true && property:persist.sys.setupwizard=FINISH
+    setprop persist.sys.setupwizard.sep_ver ${ro.build.version.sep}
+
+on property:ro.persistent_properties.ready=true && property:persist.sys.setupwizard.user_setup_complete=true
+    setprop persist.sys.setupwizard.sep_ver ${ro.build.version.sep}
+
+on property:ro.persistent_properties.ready=true && property:persist.sys.device_provisioned=1
+    setprop persist.sys.setupwizard.sep_ver ${ro.build.version.sep}

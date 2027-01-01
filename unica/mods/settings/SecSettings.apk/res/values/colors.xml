@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sec_dashboard_unica_color">#2563eb</color>
+    <color name="unica_settings_ic_extra_color">#f97316</color>
+    <color name="unica_settings_ic_ui_color">#7c3aed</color>
+    <color name="unica_settings_ic_spoof_color">#10b981</color>
+</resources>

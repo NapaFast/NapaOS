@@ -1,0 +1,4 @@
+id=android17_fixes
+name=Galaxy A52 Android 17 Runtime Fixes
+author=NapaFast
+description=Fixes apexd FIEMAP on 4.14 kernel, foreground-boost cgroup.procs permissions, UniHAL camera segmentation, default non-ACH audio props, and FUSE/SystemUI performance on a52q.

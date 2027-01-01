@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A52 Wi-Fi driver rejects Aware capability query with -95; disabling prevents endless Wi-Fi HAL restart loop -->
+<permissions>
+    <unavailable-feature name="android.hardware.wifi.aware" />
+</permissions>

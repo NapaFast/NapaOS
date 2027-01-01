@@ -1,0 +1,32 @@
+From: NapaFast <napafast@unica-edition.local>
+Subject: [PATCH] Fix CE storage unlock ("Phone is starting...") on first_api_level <= 30
+
+Android 17 VoldNativeService rejects non-empty GatekeeperHAT auth tokens with
+-EINVAL (code -22) in unlockUserKey/unlockCeStorage. On legacy devices with
+ro.product.first_api_level <= 30 (such as Galaxy A52 a52q), LockSettingsService
+falls into the legacy branch and passes a 69-byte GatekeeperHAT token, leaving
+User 0 permanently stuck in RUNNING_LOCKED ("Phone is starting...") whenever a
+PIN/Pattern/Password lock is set across reboots or dirty flashes.
+
+Always jump to :cond_8 to pass an empty token ("!") + secret, matching native
+Android 17 devices.
+---
+ .../server/locksettings/LockSettingsService.smali        | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/smali_classes2/com/android/server/locksettings/LockSettingsService.smali b/smali_classes2/com/android/server/locksettings/LockSettingsService.smali
+index 1111111..2222222 100644
+--- a/smali_classes2/com/android/server/locksettings/LockSettingsService.smali
++++ b/smali_classes2/com/android/server/locksettings/LockSettingsService.smali
+@@ -23238,7 +23238,8 @@
+ 
+     const/16 v4, 0x1e
+ 
+-    if-gt v3, v4, :cond_8
++    # NapaOS a52q fix: Android 17 vold rejects legacy GatekeeperHAT token with -22 (EINVAL) on first_api_level <= 30; always use native token="!" + secret path (:cond_8)
++    goto :cond_8
+ 
+     if-eqz p1, :cond_6
+ 
+-- 
+2.43.0

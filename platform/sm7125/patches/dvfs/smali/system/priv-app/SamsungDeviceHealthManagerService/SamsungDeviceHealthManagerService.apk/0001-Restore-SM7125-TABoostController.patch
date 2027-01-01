@@ -1,0 +1,55 @@
+From: NapaFast <napafast@unica-edition.local>
+Subject: [PATCH] Restore SM7125 TABoostController (Android 17)
+
+---
+diff --git a/smali/j4/o.smali b/smali/j4/o.smali
+index 7711032..14e1736 100644
+--- a/smali/j4/o.smali
++++ b/smali/j4/o.smali
+@@ -320,19 +320,6 @@
+     iput-object p1, p0, Lj4/o;->s:Ljava/lang/String;
+ 
+     :cond_2
+-    sget-boolean p1, Ln5/i0;->o:Z
+-
+-    if-eqz p1, :cond_3
+-
+-    invoke-virtual {p0, v4, v7}, Lj4/o;->g(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    iput-object p1, p0, Lj4/o;->r:Ljava/lang/String;
+-
+-    iput-object v5, p0, Lj4/o;->s:Ljava/lang/String;
+-
+-    :cond_3
+     sget-boolean p1, Ln5/i0;->m:Z
+ 
+     if-eqz p1, :cond_4
+diff --git a/smali/j5/o3.smali b/smali/j5/o3.smali
+index 0a33405..193172e 100644
+--- a/smali/j5/o3.smali
++++ b/smali/j5/o3.smali
+@@ -742,9 +742,6 @@
+ 
+     if-nez p0, :cond_4
+ 
+-    sget-boolean p0, Ln5/i0;->o:Z
+-
+-    if-nez p0, :cond_4
+ 
+     sget-boolean p0, Ln5/i0;->m:Z
+ 
+diff --git a/smali/n5/i0.smali b/smali/n5/i0.smali
+index 6308b86..1d2faec 100644
+--- a/smali/n5/i0.smali
++++ b/smali/n5/i0.smali
+@@ -1003,7 +1003,7 @@
+ 
+     sput-boolean v5, Ln5/i0;->n:Z
+ 
+-    const-string v5, "SM7325"
++    const-string v5, "SM7125"
+ 
+     invoke-virtual {v5, v4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+ 

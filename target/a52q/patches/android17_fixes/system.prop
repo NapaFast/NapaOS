@@ -1,0 +1,4 @@
+apexd.config.use_fiemap=false
+persist.sys.fuse.passthrough.enable=true
+dalvik.vm.systemuicompilerfilter=speed
+ro.config.tima=0

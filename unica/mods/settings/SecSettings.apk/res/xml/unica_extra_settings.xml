@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/unica_extra_settings_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="top_level_unica"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory android:title="@string/napaos_cat_installer" android:key="napaos_cat_installer">
+        <SecSwitchPreference android:title="@string/unica_allow_downgrade_title" android:key="unica_allow_downgrade" android:summary="@string/napaos_downgrade_summary" settings:controller="io.mesalabs.unica.settings.pm.AppDowngradePreferenceController" />
+        <SecSwitchPreference android:title="@string/unica_allow_sdkbypass_title" android:key="unica_allow_sdkbypass" android:summary="@string/napaos_sdkbypass_summary" settings:controller="io.mesalabs.unica.settings.pm.AppTargetSDKBypassPreferenceController" />
+        <SecSwitchPreference android:title="@string/unica_asks_title" android:key="unica_asks" android:summary="@string/napaos_asks_summary" settings:controller="io.mesalabs.unica.settings.pm.ASKSPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/napaos_cat_capture" android:key="napaos_cat_capture">
+        <SecSwitchPreference android:title="@string/unica_secure_ss_title" android:key="unica_secure_ss" android:summary="@string/napaos_secure_ss_summary" settings:controller="io.mesalabs.unica.settings.wm.SecureScreenshotPreferenceController" />
+        <SecSwitchPreference android:title="@string/unica_ss_detection_title" android:key="unica_ss_detection" android:summary="@string/napaos_ss_detection_summary" settings:controller="io.mesalabs.unica.settings.wm.CaptureDetectionPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/napaos_cat_media" android:key="napaos_cat_media">
+        <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" android:summary="@string/napaos_gphotos_summary" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
+        <SecSwitchPreference android:title="@string/unica_games_spoof_title" android:key="unica_games_spoof" android:summary="@string/napaos_games_spoof_summary" settings:controller="io.mesalabs.unica.settings.extra.GamesPropsPreferenceController" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,11 @@
+ui_print("  [+] Cleaning dirty-flash caches...");
+run_program("/sbin/sh", "-c", "rm -rf /data/dalvik-cache/* /data/system/package_cache/* /data/resource-cache/* /data/adb/modules/napaos_settings_fix /cache/dalvik-cache 2>/dev/null || true; find /cache -mindepth 1 -maxdepth 1 ! -name recovery -exec rm -rf {} + 2>/dev/null || true; sync; umount /sdcard 2>/dev/null || true");
+ui_print("========================================");
+ui_print("    NapaOS v1.0 INSTALLED CLEANLY!");
+ui_print("----------------------------------------");
+ui_print("  Dirty Flash (from UN1CA / NapaOS):");
+ui_print("    -> Tap Reboot -> System");
+ui_print("       (Caches auto-cleaned!)");
+ui_print("  Clean Install:");
+ui_print("    -> Wipe -> Format Data (yes)");
+ui_print("    -> Reboot -> System");

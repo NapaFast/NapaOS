@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NapaFast <napafast@unica-edition.local>
+Date: Mon, 28 Dec 2026 00:00:00 +0600
+Subject: [PATCH] Disable vendor mismatch warning (Android 17)
+
+diff --git a/smali/com/android/server/am/ActivityManagerService$$ExternalSyntheticLambda7.smali b/smali/com/android/server/am/ActivityManagerService$$ExternalSyntheticLambda7.smali
+--- a/smali/com/android/server/am/ActivityManagerService$$ExternalSyntheticLambda7.smali
++++ b/smali/com/android/server/am/ActivityManagerService$$ExternalSyntheticLambda7.smali
+@@ -174,32 +174,7 @@
+     :catch_0
+     :cond_1
+     :goto_0
+-    if-nez v2, :cond_2
+-
+     :try_start_3
+-    const-string v2, "ActivityTaskManager"
+-
+-    const-string v4, "Build fingerprint is not consistent, warning user"
+-
+-    invoke-static {v2, v4}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    iget-object v2, p0, Lcom/android/server/wm/ActivityTaskManagerService$LocalService;->this$0:Lcom/android/server/wm/ActivityTaskManagerService;
+-
+-    iget-object v2, v2, Lcom/android/server/wm/ActivityTaskManagerService;->mUiHandler:Lcom/android/server/wm/ActivityTaskManagerService$UiHandler;
+-
+-    new-instance v4, Lcom/android/server/wm/ActivityTaskManagerService$LocalService$$ExternalSyntheticLambda4;
+-
+-    const/4 v5, 0x3
+-
+-    invoke-direct {v4, v5}, Lcom/android/server/wm/ActivityTaskManagerService$LocalService$$ExternalSyntheticLambda4;-><init>(I)V
+-
+-    iput-object p0, v4, Lcom/android/server/wm/ActivityTaskManagerService$LocalService$$ExternalSyntheticLambda4;->f$0:Lcom/android/server/wm/ActivityTaskManagerService$LocalService;
+-
+-    invoke-static {}, Ljava/lang/invoke/VarHandle;->storeStoreFence()V
+-
+-    invoke-virtual {v2, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+-
+-    :cond_2
+     monitor-exit v3
+     :try_end_3
+     .catchall {:try_start_3 .. :try_end_3} :catchall_1

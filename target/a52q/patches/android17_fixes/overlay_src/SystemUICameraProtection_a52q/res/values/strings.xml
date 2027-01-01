@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="config_frontBuiltInDisplayCutoutProtection">M 540,13.5 a 46.5,46.5 0 1,0 0,93 a 46.5,46.5 0 1,0 0,-93 Z</string>
+    <string name="config_protectedCameraId">1</string>
+</resources>

@@ -1,0 +1,28 @@
+From: NapaFast <napafast@unica-edition.local>
+Subject: [PATCH] Disable MOBILEAP_11AX support (Android 17)
+
+---
+diff --git a/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali b/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
+index 435b232..421a3a3 100644
+--- a/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
++++ b/smali/com/samsung/android/server/wifi/ap/SemWifiApChipInfo.smali
+@@ -1716,15 +1716,15 @@
+ .method public supportThisSoftApFeature(I)Z
+     .locals 3
+ 
+     const/4 v0, 0x1
+ 
+-    if-eq p1, v0, :cond_2
++    const/4 v2, 0x0
++
++    if-eq p1, v0, :cond_1
+ 
+     const/4 v1, 0x2
+ 
+     if-eq p1, v1, :cond_2
+ 
+     const/4 v1, 0x3
+ 
+-    const/4 v2, 0x0
+-
+     if-eq p1, v1, :cond_0
